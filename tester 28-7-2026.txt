@@ -1,0 +1,52 @@
+Báo cáo tìm hiểu về tester 
+28-7-2026
+Ngô Thị Nguyệt Ánh - 23080012
+
+1. Tester là gì?
+- Tester (hay QA Tester) là người chịu trách nhiệm kiểm tra một sản phẩm phần mềm: website, ứng dụng, hệ thống, nhằm phát hiện những điểm sai lệch giữa cách phần mềm đang hoạt động và cách phần mềm được yêu cầu phải hoạt động. Điểm sai lệch đó gọi là bug (lỗi).
+
+2. Vì sao cần tester
+- Lý do sâu xa không chỉ là "để tìm lỗi" mà là bài toán chi phí. Trong ngành phần mềm có một nguyên tắc phổ biến gọi là quy luật 1:10:100: chi phí sửa một lỗi tăng gấp khoảng 10 lần ở mỗi giai đoạn nó bị phát hiện muộn hơn. Lỗi phát hiện lúc thiết kế tốn 1 đồng, phát hiện lúc đang code tốn 10 đồng, phát hiện sau khi đã phát hành ra người dùng thật có thể tốn 100 đồng trở lên, do phải vá lỗi khẩn cấp, xử lý khiếu nại, khôi phục dữ liệu, thậm chí đền bù.
+
+3. Các loại testing
+a) Phân theo cách thực hiện
+- Manual test: tester tự tay thao tác, quan sát bằng mắt, phù hợp khi cần đánh giá cảm quan (giao diện đẹp/xấu, trải nghiệm dùng có mượt không) hoặc khi test case ít lặp lại.
+- Automation test: viết script để máy tự động thực hiện lại các bước test, phù hợp với các tình huống lặp đi lặp lại nhiều lần (ví dụ: test đăng nhập với 50 bộ dữ liệu khác nhau). Cách này giúp tiết kiệm thời gian về lâu dài nhưng tốn công thiết lập ban đầu.
+
+b) Phân theo cấp độ test (test level) — theo trình tự từ nhỏ đến lớn
+- Unit test: test từng đơn vị code nhỏ nhất (thường do developer tự làm).
+- Integration test: test khi các phần được ghép lại với nhau có ăn khớp không.
+- System test: test toàn bộ hệ thống hoàn chỉnh, đây là cấp độ tester thường làm nhiều nhất.
+- Acceptance test: test xem sản phẩm có đáp ứng đúng yêu cầu ban đầu của khách hàng/người dùng không, thường là bước cuối trước khi phát hành.
+
+c) Phân theo mục tiêu kiểm tra (test type)
+- Functional test: tính năng có chạy đúng chức năng đề ra không (ví dụ: bấm nút "Tìm kiếm" có ra đúng kết quả không).
+- Non-functional test: các khía cạnh không phải "chức năng" nhưng ảnh hưởng trải nghiệm, gồm:
+- UI/UX test: giao diện có trực quan, dễ dùng, hiển thị đúng trên nhiều thiết bị không.
+- Performance test: tốc độ tải trang, khả năng chịu tải khi nhiều người dùng cùng lúc.
+- Security test: hệ thống có lỗ hổng bảo mật không.
+- Compatibility test: chạy tốt trên các trình duyệt/thiết bị khác nhau không.
+
+4. Công việc hằng ngày của tester
+- Phân tích yêu cầu: đọc tài liệu yêu cầu sản phẩm (requirement document) để hiểu sản phẩm nên hoạt động thế nào.
+- Lập kế hoạch test (test plan): xác định phạm vi test, thời gian, nguồn lực.
+- Viết test case: soạn các kịch bản kiểm tra cụ thể, mỗi test case gồm bước thực hiện, dữ liệu đầu vào, kết quả mong đợi.
+- Thực thi test (test execution): chạy các test case đã viết, so sánh kết quả thực tế với kết quả mong đợi.
+- Ghi nhận lỗi (bug report): nếu phát hiện sai lệch, viết báo cáo lỗi rõ ràng, gồm mô tả lỗi, các bước tái hiện lỗi, mức độ nghiêm trọng (severity), kèm ảnh/video minh chứng.
+- Trao đổi với dev: báo cáo lỗi cho team phát triển, đôi khi cần giải thích thêm để dev tái hiện được lỗi.
+- Retest: sau khi dev sửa xong, tester kiểm tra lại xem lỗi đã hết chưa.
+- Regression test: kiểm tra thêm các phần liên quan xung quanh, đảm bảo việc sửa lỗi này không vô tình gây ra lỗi mới ở chỗ khác.
+Vòng lặp từ bước 4 đến bước 8 thường lặp lại nhiều lần trong một chu kỳ phát triển sản phẩm (sprint)
+
+5. Kỹ năng cần có
+- Kỹ năng cứng (hard skills)
+ + Hiểu cơ bản về cách web/app hoạt động (không cần biết code sâu, nhưng nên hiểu khái niệm frontend/backend, API, database).
+ + Biết viết tài liệu rõ ràng, có cấu trúc (test case, bug report).
+ + Kỹ năng phân tích dữ liệu cơ bản (đọc log, đọc kết quả test).
+- Kỹ năng mềm (soft skills)
+ + Tỉ mỉ, cẩn thận: một lỗi nhỏ bị bỏ sót có thể là lỗi nghiêm trọng khi lên môi trường thật.
+ + Tư duy phản biện/logic: luôn đặt câu hỏi "nếu người dùng làm khác đi thì sao?", "trường hợp biên (edge case) là gì?"
+ + Kiên nhẫn: test là công việc lặp đi lặp lại, không phải lúc nào cũng tìm ra lỗi ngay.
+ + Giao tiếp: biết diễn đạt lỗi một cách khách quan, không mang tính chỉ trích cá nhân developer. Đây là điểm nhiều người mới làm test hay bỏ qua nhưng rất quan trọng trong môi trường làm việc nhóm.
+
+
